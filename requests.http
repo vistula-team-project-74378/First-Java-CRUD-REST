@@ -1,0 +1,50 @@
+### 1. Application Info
+GET http://localhost:8080/api/info
+
+### 2. Get All Customers
+GET http://localhost:8080/api/customers
+
+### 3. Get Customer by ID
+GET http://localhost:8080/api/customers/1
+
+### 4. Filter Customers by Name
+GET http://localhost:8080/api/customers?name=John
+
+### 5. Create Customer (201 Created)
+POST http://localhost:8080/api/customers
+Content-Type: application/json
+
+{
+  "firstName": "Maria",
+  "lastName": "Wisniewska",
+  "email": "maria.w@example.com"
+}
+
+### 6. Update Customer (200 OK)
+PUT http://localhost:8080/api/customers/4
+Content-Type: application/json
+
+{
+  "firstName": "Maria",
+  "lastName": "Kaminska",
+  "email": "maria.k@example.com"
+}
+
+### 7. Delete Customer (204 No Content)
+DELETE http://localhost:8080/api/customers/4
+
+### 8. Error Response - Not Found (404)
+GET http://localhost:8080/api/customers/9999
+
+### 9. Error Response - Validation Failure (400)
+POST http://localhost:8080/api/customers
+Content-Type: application/json
+
+{
+  "firstName": "",
+  "lastName": "Test",
+  "email": "invalid-email"
+}
+
+### 10. Customer Statistics (Added via Partner Pull Request)
+GET http://localhost:8080/api/customers/statistics

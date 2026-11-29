@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edit Customer | First Java CRUD REST</title>
+  <link rel="stylesheet" th:href="@{/css/app.css}" href="/css/app.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="site-header">
+      <div>
+        <h1>Edit Customer</h1>
+        <p class="meta">Student ID: <strong th:text="${studentId}">74378</strong></p>
+      </div>
+      <nav class="site-nav" aria-label="Back navigation">
+        <a class="nav-link" th:href="@{/customers}" href="/customers">Back to Customers</a>
+      </nav>
+    </header>
+
+    <main class="workspace">
+      <section class="panel panel-primary narrow-panel" aria-labelledby="edit-heading">
+        <h2 id="edit-heading" th:text="'Customer #' + ${customerId}">Customer</h2>
+        <form th:action="@{/customers/{id}/edit(id=${customerId})}" th:object="${customerForm}" method="post">
+          <div class="field">
+            <label for="firstName">First Name <span class="required">*</span></label>
+            <input id="firstName" type="text" th:field="*{firstName}" placeholder="First name" autocomplete="given-name" required />
+            <p class="field-error" th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}"></p>
+          </div>
+
+          <div class="field">
+            <label for="lastName">Last Name <span class="required">*</span></label>
+            <input id="lastName" type="text" th:field="*{lastName}" placeholder="Last name" autocomplete="family-name" required />
+            <p class="field-error" th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}"></p>
+          </div>
+
+          <div class="field">
+            <label for="email">Email <span class="required">*</span></label>
+            <input id="email" type="email" th:field="*{email}" placeholder="email@example.com" autocomplete="email" required />
+            <p class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></p>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+            <a class="btn btn-secondary" th:href="@{/customers}" href="/customers">Cancel</a>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>First Java CRUD REST (Spring Boot + H2 + Thymeleaf)</p>
+      <p>REST Base Path: <code>/api/customers</code></p>
+    </footer>
+  </div>
+</body>
+</html>

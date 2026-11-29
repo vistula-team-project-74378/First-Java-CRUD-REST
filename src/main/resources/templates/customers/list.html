@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Directory | First Java CRUD REST</title>
+  <link rel="stylesheet" th:href="@{/css/app.css}" href="/css/app.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="site-header">
+      <div>
+        <h1>Customer Directory</h1>
+        <p class="meta">Student ID: <strong th:text="${studentId}">74378</strong></p>
+      </div>
+      <nav class="site-nav" aria-label="API links">
+        <a class="nav-link" th:href="@{/swagger-ui.html}" href="/swagger-ui.html">Swagger UI</a>
+        <a class="nav-link" th:href="@{/api/customers}" href="/api/customers">Customers JSON</a>
+        <a class="nav-link" th:href="@{/api/info}" href="/api/info">App Info JSON</a>
+      </nav>
+    </header>
+
+    <main class="workspace">
+      <div th:if="${successMessage}" class="banner banner-success" role="status" th:text="${successMessage}"></div>
+      <div th:if="${errorMessage}" class="banner banner-error" role="alert" th:text="${errorMessage}"></div>
+
+      <div class="columns">
+        <section class="panel panel-primary" aria-labelledby="add-customer-heading">
+          <h2 id="add-customer-heading">Add Customer</h2>
+          <form th:action="@{/customers}" th:object="${customerForm}" method="post">
+            <div class="field">
+              <label for="firstName">First Name <span class="required">*</span></label>
+              <input id="firstName" type="text" th:field="*{firstName}" placeholder="First name" autocomplete="given-name" required />
+              <p class="field-error" th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}"></p>
+            </div>
+
+            <div class="field">
+              <label for="lastName">Last Name <span class="required">*</span></label>
+              <input id="lastName" type="text" th:field="*{lastName}" placeholder="Last name" autocomplete="family-name" required />
+              <p class="field-error" th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}"></p>
+            </div>
+
+            <div class="field">
+              <label for="email">Email <span class="required">*</span></label>
+              <input id="email" type="email" th:field="*{email}" placeholder="email@example.com" autocomplete="email" required />
+              <p class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></p>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Add Customer</button>
+          </form>
+        </section>
+
+        <section class="panel" aria-labelledby="customers-list-heading">
+          <div class="list-header">
+            <h2 id="customers-list-heading">Customers</h2>
+            <span class="count-label" th:text="${#lists.size(customers)} + ' total'">0 total</span>
+          </div>
+
+          <form th:action="@{/customers}" method="get" class="search-bar">
+            <label for="nameFilter" class="sr-only">Filter by name</label>
+            <input id="nameFilter" type="text" name="name" th:value="${nameFilter}" placeholder="Search by first or last name" />
+            <button type="submit" class="btn btn-secondary">Search</button>
+            <a th:if="${!#strings.isEmpty(nameFilter)}" th:href="@{/customers}" class="btn btn-secondary">Clear</a>
+          </form>
+
+          <p th:if="${#lists.isEmpty(customers)}" class="empty-note">
+            No customers matched. Clear the search or add a new customer using the form.
+          </p>
+
+          <div th:if="${!#lists.isEmpty(customers)}" class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr th:each="customer : ${customers}">
+                  <td data-label="ID" th:text="${customer.id}">1</td>
+                  <td data-label="Name" th:text="${customer.firstName + ' ' + customer.lastName}">Customer Name</td>
+                  <td data-label="Email" th:text="${customer.email}">email@example.com</td>
+                  <td data-label="Actions" class="actions-cell">
+                    <a class="btn btn-secondary btn-sm" th:href="@{/customers/{id}/edit(id=${customer.id})}">Edit</a>
+                    <form th:action="@{/customers/{id}/delete(id=${customer.id})}" method="post" class="inline-delete">
+                      <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                    </form>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p>First Java CRUD REST (Spring Boot + H2 + Thymeleaf)</p>
+      <p>REST Base Path: <code>/api/customers</code></p>
+    </footer>
+  </div>
+</body>
+</html>
