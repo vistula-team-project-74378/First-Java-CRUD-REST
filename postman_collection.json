@@ -1,0 +1,108 @@
+{
+  "info": {
+    "name": "First Java CRUD REST (74378)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01 - GET Application Info",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/info"
+      }
+    },
+    {
+      "name": "02 - GET All Customers",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/customers"
+      }
+    },
+    {
+      "name": "03 - GET Customer by ID (1)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/customers/1"
+      }
+    },
+    {
+      "name": "04 - POST Create Customer (201)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"firstName\": \"Maria\",\n  \"lastName\": \"Wisniewska\",\n  \"email\": \"maria.w@example.com\"\n}"
+        },
+        "url": "http://localhost:8080/api/customers"
+      }
+    },
+    {
+      "name": "05 - PUT Update Customer (4)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"firstName\": \"Maria\",\n  \"lastName\": \"Kaminska\",\n  \"email\": \"maria.k@example.com\"\n}"
+        },
+        "url": "http://localhost:8080/api/customers/4"
+      }
+    },
+    {
+      "name": "06 - DELETE Customer (4)",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:8080/api/customers/4"
+      }
+    },
+    {
+      "name": "07 - GET Filter Customers (name=John)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/customers?name=John"
+      }
+    },
+    {
+      "name": "08 - GET Error 404 Not Found",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/customers/9999"
+      }
+    },
+    {
+      "name": "09 - POST Error 400 Bad Request",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"firstName\": \"\",\n  \"lastName\": \"Test\",\n  \"email\": \"invalid-email\"\n}"
+        },
+        "url": "http://localhost:8080/api/customers"
+      }
+    },
+    {
+      "name": "10 - GET Customer Statistics",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/customers/statistics"
+      }
+    }
+  ]
+}
